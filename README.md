@@ -169,44 +169,4 @@ The moving heat-source code adds an ALE-like patch advection matrix on the
 moving local grid and exchanges traces between the background and patch domains
 through a penalty-based CDC iteration.
 
-## Implementation Status
 
-The folder READMEs document the governing equations and EFGM discretization for
-each problem. The scripts assemble MLS-based Galerkin matrices over structured
-background cells, 3-D background cells, or axisymmetric background cells.
-Dirichlet conditions are enforced with Lagrange multipliers or penalty terms,
-depending on the variant. For nonlinear material laws, matrices are rebuilt
-inside Picard iterations.
-
-Some source chapters are incomplete or internally inconsistent. The code
-therefore records the assumptions used to reconstruct those problems, and the
-published FEM/LMM/PM table values are used as comparison data rather than as a
-claim of bit-for-bit reproduction of an unavailable original code.
-
-## GitHub Publishing Checklist
-
-From this folder:
-
-```powershell
-git init
-git add .
-git commit -m "Prepare HeatTransfer MATLAB examples"
-```
-
-Then create a repository on GitHub and push:
-
-```powershell
-git remote add origin https://github.com/<your-user>/HeatTransfer.git
-git branch -M main
-git push -u origin main
-```
-
-If you use the GitHub CLI:
-
-```powershell
-gh repo create HeatTransfer --public --source=. --remote=origin --push
-```
-
-No license file has been added because license choice is a project ownership
-decision. Add one before publishing if you want others to reuse the code under
-explicit terms.
